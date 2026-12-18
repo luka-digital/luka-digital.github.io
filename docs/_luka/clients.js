@@ -4,8 +4,8 @@
   //  - the running logo line (ticker) on the home page: grey on white
   //  - "Наши клиенты" rows on the service pages: white on black
   var LOGOS = [
-    { src: "/_luka/electric-transport.svg", alt: "Electric Transport", ratio: 536 / 120.5, tick: 40, row: 40, rowMobile: 30 },
-    { src: "/_luka/gac-aion.svg", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18 }
+    { src: "/_luka/electric-transport.svg?v=3", alt: "Electric Transport", ratio: 536 / 120.5, tick: 40, row: 40, rowMobile: 30 },
+    { src: "/_luka/gac-aion.svg?v=3", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18 }
   ];
   // Logos removed from the home page ticker (GO, ПКТУ)
   var HIDE_IN_TICKER = [".framer-13n5y9t", ".framer-18vx84r"];
