@@ -1,0 +1,35 @@
+name: Mirror site from Framer
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Address of the published Framer site"
+        default: "https://luka.md"
+      cname:
+        description: "Custom domain (leave empty until DNS points to GitHub)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download site
+        env:
+          SRC: ${{ inputs.source }}
+          CNAME: ${{ inputs.cname }}
+        run: python build.py
+      - name: Commit
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add -A docs
+          git commit -m "Mirror site from ${{ inputs.source }}" || echo "nothing to commit"
+          git push
