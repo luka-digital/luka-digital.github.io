@@ -86,7 +86,19 @@
     });
   }
 
-  function add() { addRows(); addTicker(); }
+  // Home page video carousel: every video plays again and again without stopping
+  function loopVideos() {
+    var vids = document.querySelectorAll("ul video");
+    for (var i = 0; i < vids.length; i++) {
+      var v = vids[i];
+      if (!v.loop) {
+        v.loop = true;
+        if (v.ended) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      }
+    }
+  }
+
+  function add() { addRows(); addTicker(); loopVideos(); }
   var t = null;
   function schedule() { if (!t) t = setTimeout(function () { t = null; add(); }, 100); }
   function start() {
