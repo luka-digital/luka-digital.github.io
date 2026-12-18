@@ -47,7 +47,9 @@ sitemap, _ = get(SRC + "/sitemap.xml")
 paths = sorted({urllib.parse.urlparse(u).path or "/" for u in re.findall(r"<loc>(.*?)</loc>", sitemap)} | {"/"})
 print(f"{len(paths)} pages")
 
-INJECT = '<script src="/_luka/luka.js"></script><script src="/_luka/clients.js" defer></script>'
+import time
+V = str(int(time.time()))  # cache-busting: browsers fetch fresh scripts after every rebuild
+INJECT = '<script src="/_luka/luka.js?v=' + V + '"></script><script src="/_luka/clients.js?v=' + V + '" defer></script>'
 assets, chunks = set(), set()
 
 def save_page(path, html):
