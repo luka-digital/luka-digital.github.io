@@ -31,6 +31,9 @@ def fu_path(url):
 def rewrite(text):
     text = text.replace(FU, "/_fu/")
     text = re.sub(r"https?://video\.luka\.md/", "/video/", text)
+    # home carousel: the bubbles jar video was replaced with the BYD car video
+    text = text.replace("https://cdn.midjourney.com/video/1eb1a294-a817-45ab-ba4b-99a715b49847/1.mp4", "/video/byd.mp4")
+    text = text.replace("/_fu/images/DhFEb3IvXG3A5fMMXAF23SMh7BE.png", "/video/byd.jpg")
     return text
 
 # ---------- pages ----------
