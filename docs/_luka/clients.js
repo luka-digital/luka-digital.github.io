@@ -12,6 +12,8 @@
   var HIDE_IN_TICKER = [".framer-13n5y9t", ".framer-18vx84r"];
 
   var rules = ["[data-luka-logo]{flex-shrink:0;display:flex;align-items:center}",
+    // client rows wrap onto a new line instead of being cut off at the screen edges
+    'section[data-framer-name="Works"]>[data-framer-name="Logos"]{flex-wrap:wrap!important;max-width:100%!important;height:auto!important;row-gap:32px!important}',
     "[data-luka-logo] img{height:100%;width:auto;display:block}",
     "[data-luka-tick]{flex-shrink:0;background-color:var(--token-08867b6d-2db6-4cb8-b620-f16e46ff9a3e,rgb(90,98,114));" +
     "-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}",
