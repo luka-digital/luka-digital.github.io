@@ -5,7 +5,8 @@
   //  - "Наши клиенты" rows on the service pages: white on black
   var LOGOS = [
     { src: "/_luka/electric-transport.svg?v=3", alt: "Electric Transport", ratio: 536 / 120.5, tick: 40, row: 40, rowMobile: 30, line: 0 },
-    { src: "/_luka/gac-aion.svg?v=3", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18, line: 1 }
+    { src: "/_luka/gac-aion.svg?v=3", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18, line: 1 },
+    { src: "/_luka/ecorodals.svg?v=1", alt: "Ecorodals", ratio: 585 / 264, tick: 44, row: 44, rowMobile: 34, line: 0 }
   ];
   // Logos removed from the home page ticker (GO, ПКТУ)
   var HIDE_IN_TICKER = [".framer-13n5y9t", ".framer-18vx84r"];
