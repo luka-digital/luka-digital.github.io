@@ -4,8 +4,8 @@
   //  - the running logo line (ticker) on the home page: grey on white
   //  - "Наши клиенты" rows on the service pages: white on black
   var LOGOS = [
-    { src: "/_luka/electric-transport.svg?v=3", alt: "Electric Transport", ratio: 536 / 120.5, tick: 40, row: 40, rowMobile: 30 },
-    { src: "/_luka/gac-aion.svg?v=3", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18 }
+    { src: "/_luka/electric-transport.svg?v=3", alt: "Electric Transport", ratio: 536 / 120.5, tick: 40, row: 40, rowMobile: 30, line: 0 },
+    { src: "/_luka/gac-aion.svg?v=3", alt: "GAC AION", ratio: 7.907, tick: 24, row: 24, rowMobile: 18, line: 1 }
   ];
   // Logos removed from the home page ticker (GO, ПКТУ)
   var HIDE_IN_TICKER = [".framer-13n5y9t", ".framer-18vx84r"];
@@ -29,9 +29,11 @@
   function addRows() {
     var secs = document.querySelectorAll('section[data-framer-name="Works"]');
     for (var i = 0; i < secs.length; i++) {
-      var row = secs[i].querySelector(':scope > [data-framer-name="Logos"]');
-      if (!row || row.querySelector("[data-luka-logo]")) continue;
+      var rows = secs[i].querySelectorAll(':scope > [data-framer-name="Logos"]');
+      if (!rows.length) continue;
       LOGOS.forEach(function (l, n) {
+        var row = rows[l.line] || rows[0];
+        if (secs[i].querySelector('[data-luka-logo="' + n + '"]')) return;
         var d = document.createElement("div");
         d.setAttribute("data-luka-logo", String(n));
         var img = new Image();
@@ -98,7 +100,36 @@
     }
   }
 
-  function add() { addRows(); addTicker(); loopVideos(); }
+  // Logos removed from the whole site (GO, ПКТУ). They are recognised by the shape of
+  // their SVG (aspect ratio + number of paths), so every page and screen size is covered.
+  var REMOVED = [{ ratio: 70.684 / 52, paths: 4 }, { ratio: 158.703 / 32.018, paths: 6 }];
+  function isRemoved(svgEl) {
+    var src = svgEl;
+    var use = svgEl.querySelector("use");
+    if (use) {
+      var id = (use.getAttribute("href") || use.getAttribute("xlink:href") || "").replace("#", "");
+      src = id && document.getElementById(id);
+    }
+    if (!src) return false;
+    var vb = (src.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+    if (vb.length !== 4 || !vb[3]) return false;
+    var r = vb[2] / vb[3], n = src.querySelectorAll("path").length;
+    return REMOVED.some(function (x) { return n === x.paths && Math.abs(r - x.ratio) < 0.01; });
+  }
+  function hideRemoved() {
+    var groups = document.querySelectorAll('[data-framer-name="Logos"]');
+    for (var i = 0; i < groups.length; i++) {
+      var kids = groups[i].children;
+      for (var k = 0; k < kids.length; k++) {
+        var c = kids[k];
+        if (c.hasAttribute("data-luka-hidden") || c.hasAttribute("data-luka-logo") || c.hasAttribute("data-luka-tick")) continue;
+        var svg = c.querySelector("svg");
+        if (svg && isRemoved(svg)) { c.style.display = "none"; c.setAttribute("data-luka-hidden", "1"); }
+      }
+    }
+  }
+
+  function add() { hideRemoved(); addRows(); addTicker(); loopVideos(); }
   var t = null;
   function schedule() { if (!t) t = setTimeout(function () { t = null; add(); }, 100); }
   function start() {
